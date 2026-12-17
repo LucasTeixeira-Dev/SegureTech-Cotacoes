@@ -20,7 +20,7 @@ export default async function RegionaisPage() {
   return (
     <Pagina
       titulo="Regionais"
-      subtitulo="A regional da cotação sai do estado onde o veículo circula. Cada regional mostra só os estados da sua região: marque os que ela atende. Uma região pode ser dividida em mais de uma regional."
+      subtitulo="A regional da cotação sai do estado onde o veículo circula. Cada regional mostra só os estados da sua região: marque os que ela atende. Uma região pode ser dividida em mais de uma regional; marcar um estado que está em outra regional traz ele para esta."
     >
       {semRegional.length > 0 && (
         <p className="mb-4 text-sm text-cinza">

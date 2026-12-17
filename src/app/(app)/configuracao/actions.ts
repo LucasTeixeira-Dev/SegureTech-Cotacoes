@@ -59,6 +59,7 @@ export async function criarRegional(_: EstadoAcao, d: FormData): Promise<EstadoA
   if (!ufs.length) return erro("Marque pelo menos um estado da região.");
 
   const sb = await criarSupabase();
+  const movidos = await estadosQueMudam(sb, ufs);
   const base = slug(nome) || regiao.id;
   const { data: existentes } = await sb.from("regionais").select("id").like("id", `${base}%`);
   const usados = new Set((existentes ?? []).map((r) => r.id));
@@ -75,25 +76,32 @@ export async function criarRegional(_: EstadoAcao, d: FormData): Promise<EstadoA
   if (error) return erro(error.message);
   atualizar();
   return ok(
-    copiarDe && copiarDe !== "nenhuma"
+    (copiarDe && copiarDe !== "nenhuma"
       ? `Regional "${nome}" criada com os preços e planos copiados. Ajuste a tabela dela se o preço for diferente.`
-      : `Regional "${nome}" criada sem preços: cadastre uma tabela e a composição dos planos antes de cotar nesses estados.`,
+      : `Regional "${nome}" criada sem preços: cadastre uma tabela e a composição dos planos antes de cotar nesses estados.`) +
+      movidos,
   );
+}
+
+/** " SC saiu de Sul." — estados marcados que hoje estão em outra regional (e vão sair de lá). */
+async function estadosQueMudam(sb: Awaited<ReturnType<typeof criarSupabase>>, ufs: string[], exceto?: string) {
+  if (!ufs.length) return "";
+  let q = sb.from("regionais").select("id, nome, ufs").overlaps("ufs", ufs);
+  if (exceto) q = q.neq("id", exceto);
+  const { data } = await q;
+  const partes = (data ?? []).map((r) => `${(r.ufs as string[]).filter((u) => ufs.includes(u)).join(", ")} saiu de ${r.nome}`);
+  return partes.length ? ` ${partes.join("; ")}.` : "";
 }
 
 export async function excluirRegional(_: EstadoAcao, d: FormData): Promise<EstadoAcao> {
   await exigirAdmin();
   const id = txt(d, "id");
   const sb = await criarSupabase();
-  // o banco recusa se houver tabela, composição de plano ou base ligada (migration 0010)
+  // o banco recusa se houver tabela de preço ou base ligada; o que os planos incluíam nela sai junto
+  // (migrations 0010 e 0011)
   const { data, error } = await sb.from("regionais").delete().eq("id", id).select("id");
   if (error) return erro(traduzir(error));
   if (!data?.length) return erro("Regional não encontrada.");
-  // tira a regional da lista "vende em" dos planos
-  const { data: planos } = await sb.from("planos").select("id, regionais").contains("regionais", [id]);
-  for (const p of planos ?? []) {
-    await sb.from("planos").update({ regionais: (p.regionais as string[]).filter((r) => r !== id) }).eq("id", p.id);
-  }
   atualizar();
   return ok("Regional excluída.");
 }
@@ -116,17 +124,23 @@ export async function salvarRegional(_: EstadoAcao, d: FormData): Promise<Estado
   const fora = ufs.filter((u) => !(regiao.ufs as readonly string[]).includes(u));
   if (fora.length) return erro(`${fora.join(", ")} não é(são) da região ${regiao.nome}.`);
 
-  // R1: cada estado pertence a uma regional só
-  const { data: outras } = await sb.from("regionais").select("nome, ufs").neq("id", id);
+  // R1: cada estado pertence a uma regional só — o estado marcado que está em outra regional sai de lá
+  const movidos = await estadosQueMudam(sb, ufs, id);
+  const { data: outras } = await sb.from("regionais").select("id, ufs").neq("id", id).overlaps("ufs", ufs.length ? ufs : ["--"]);
   for (const o of outras ?? []) {
-    const repetidas = ufs.filter((u) => (o.ufs as string[]).includes(u));
-    if (repetidas.length) return erro(`${repetidas.join(", ")} já pertence(m) à regional ${o.nome}.`);
+    const { error: e1 } = await sb
+      .from("regionais")
+      .update({ ufs: (o.ufs as string[]).filter((u) => !ufs.includes(u)) })
+      .eq("id", o.id);
+    if (e1) return erro(traduzir(e1));
   }
 
   const { error } = await sb.from("regionais").update({ nome, ufs }).eq("id", id);
   if (error) return erro(traduzir(error));
   atualizar();
-  return ok(ufs.length ? "Regional salva." : "Regional salva sem estados: veículos dessa região não cotam até você marcar algum.");
+  return ok(
+    (ufs.length ? "Regional salva." : "Regional salva sem estados: veículos dessa região não cotam até você marcar algum.") + movidos,
+  );
 }
 
 // ------------------------------------------------------------ bases

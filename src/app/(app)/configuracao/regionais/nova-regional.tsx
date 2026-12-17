@@ -15,14 +15,13 @@ type RegionalResumo = { id: string; nome: string; regiao: string };
 export function NovaRegional({ regionais, ocupadas }: { regionais: RegionalResumo[]; ocupadas: Record<string, string> }) {
   const [regiao, setRegiao] = useState("");
   const daRegiao = regionais.filter((r) => r.regiao === regiao);
-  const livres = REGIOES.find((r) => r.id === regiao)?.ufs.filter((u) => !ocupadas[u]) ?? [];
 
   return (
     <details className="cartao mb-6 p-5 [&_summary]:cursor-pointer">
       <summary className="font-semibold text-marinho">+ Nova regional</summary>
       <p className="mt-2 text-sm text-cinza">
         Use para dividir uma região, por exemplo quando uma base atende só parte do Sul. Um estado fica em uma
-        regional só: para levar um estado para a nova regional, desmarque-o antes na regional atual.
+        regional só: o estado marcado que hoje está em outra regional sai de lá e vem para a nova.
       </p>
       <FormAcao action={criarRegional} className="mt-4 space-y-4">
         <div className="flex flex-wrap items-end gap-3">
@@ -55,12 +54,7 @@ export function NovaRegional({ regionais, ocupadas }: { regionais: RegionalResum
             <div>
               <p className="rotulo">Estados</p>
               {/* key: troca a grade (e limpa as marcações) quando a região muda */}
-              <GradeUFs key={regiao} regiao={regiao} marcadas={[]} ocupadas={ocupadas} bloquearOcupadas />
-              {livres.length === 0 && (
-                <p className="mt-2 text-sm text-perigo">
-                  Todos os estados desta região já estão em outra regional. Desmarque algum na regional atual primeiro.
-                </p>
-              )}
+              <GradeUFs key={regiao} regiao={regiao} marcadas={[]} ocupadas={ocupadas} />
             </div>
             <div className="w-96 max-w-full">
               <label className="rotulo" htmlFor="nova-copiar">Copiar preços e planos de</label>
