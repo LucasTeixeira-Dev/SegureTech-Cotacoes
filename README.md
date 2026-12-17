@@ -28,7 +28,7 @@ npm install
 cp .env.example .env.local   # preencha as variáveis (veja abaixo)
 ```
 
-1. **Banco:** rode os arquivos de `supabase/migrations/` em ordem (0001 a 0009) no SQL Editor do
+1. **Banco:** rode os arquivos de `supabase/migrations/` em ordem (0001 a 0010) no SQL Editor do
    Supabase, ou com `supabase db push`.
 2. **Dados:** `npm run seed` carrega o `data/dados.json` (regionais, bases, serviços, adicionais, planos,
    tabelas, faixas e listas de veículos) e cria os usuários de teste. Pode rodar de novo sem duplicar nada;
@@ -106,7 +106,11 @@ sem planos e com o motivo, para o time saber por que não houve proposta.
   continua mostrando os planos (para o vendedor corrigir) com o aviso e o código, mas o botão Gerar fica
   desabilitado.
 - **Regionais por região.** Cada regional só oferece os estados da sua região do IBGE, e um estado só
-  pode estar em uma regional. As cinco regionais vêm do `dados.json`; na tela só se edita os estados.
+  pode estar em uma regional (R1). Uma região pode ser dividida: a nova regional escolhe a região, os
+  estados livres dela e copia de outra regional a tabela vigente, as faixas, os planos e as bases que
+  atendem, numa transação só. Ela já nasce cotando. Caso real: uma base que atende só Santa Catarina e
+  outra só Paraná e RS, com o Sul dividido em duas regionais. Regional com tabela, plano ou base ligada não
+  pode ser excluída (trigger no banco).
 - **Público da base é uma lista** (interno, externo ou os dois), com pelo menos um.
 - **Não se exclui o que está em uso.** Serviço ou adicional usado em algum plano não pode ser excluído: o
   app avisa onde ele é usado e um trigger no banco garante o mesmo.
@@ -126,6 +130,7 @@ sem planos e com o motivo, para o time saber por que não houve proposta.
 - Recuperação de senha por e-mail (o admin redefine a senha em Configuração → Usuários).
 - Tela de edição da lista de veículos (é importada, como o enunciado permite).
 - Arrastar e soltar no funil: os cartões têm botões de avançar etapa, que funcionam melhor no celular.
-- Criar ou excluir regionais: são as cinco regiões do país, só os estados são editáveis.
+- Regional com estados de regiões diferentes (ex.: SP e SC juntos): uma regional fica dentro de uma região
+  do IBGE. Uma equipe que vende em várias regiões é uma base que atende várias regionais.
 - A busca FIPE usa a API pública (parallelum), que devolve o valor do mês atual. Para os casos do teste,
   com valores de outra referência, o valor FIPE é digitado à mão.

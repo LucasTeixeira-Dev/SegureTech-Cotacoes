@@ -43,6 +43,61 @@ function traduzir(e: { message: string; code?: string }) {
 }
 
 // ------------------------------------------------------------ regionais
+/**
+ * Cria uma regional dentro de UMA região, com estados livres, copiando (opcional) a tabela vigente,
+ * as faixas, os planos e as bases de outra regional da mesma região. Tudo numa transação só
+ * (função `admin_criar_regional`, migration 0010). Ex.: dividir o Sul para bases que atendem só SC.
+ */
+export async function criarRegional(_: EstadoAcao, d: FormData): Promise<EstadoAcao> {
+  await exigirAdmin();
+  const nome = txt(d, "nome");
+  const regiao = regiaoDe(txt(d, "regiao"));
+  const ufs = [...new Set(todos(d, "ufs").map((u) => u.toUpperCase()))].sort();
+  const copiarDe = txt(d, "copiar_de");
+  if (!nome) return erro("Informe o nome da regional.");
+  if (!regiao) return erro("Escolha a região.");
+  if (!ufs.length) return erro("Marque pelo menos um estado da região.");
+
+  const sb = await criarSupabase();
+  const base = slug(nome) || regiao.id;
+  const { data: existentes } = await sb.from("regionais").select("id").like("id", `${base}%`);
+  const usados = new Set((existentes ?? []).map((r) => r.id));
+  let id = base;
+  for (let i = 2; usados.has(id); i++) id = `${base}_${i}`;
+
+  const { error } = await sb.rpc("admin_criar_regional", {
+    p_id: id,
+    p_nome: nome,
+    p_regiao: regiao.id,
+    p_ufs: ufs,
+    p_copiar_de: copiarDe && copiarDe !== "nenhuma" ? copiarDe : null,
+  });
+  if (error) return erro(error.message);
+  atualizar();
+  return ok(
+    copiarDe && copiarDe !== "nenhuma"
+      ? `Regional "${nome}" criada com os preços e planos copiados. Ajuste a tabela dela se o preço for diferente.`
+      : `Regional "${nome}" criada sem preços: cadastre uma tabela e a composição dos planos antes de cotar nesses estados.`,
+  );
+}
+
+export async function excluirRegional(_: EstadoAcao, d: FormData): Promise<EstadoAcao> {
+  await exigirAdmin();
+  const id = txt(d, "id");
+  const sb = await criarSupabase();
+  // o banco recusa se houver tabela, composição de plano ou base ligada (migration 0010)
+  const { data, error } = await sb.from("regionais").delete().eq("id", id).select("id");
+  if (error) return erro(traduzir(error));
+  if (!data?.length) return erro("Regional não encontrada.");
+  // tira a regional da lista "vende em" dos planos
+  const { data: planos } = await sb.from("planos").select("id, regionais").contains("regionais", [id]);
+  for (const p of planos ?? []) {
+    await sb.from("planos").update({ regionais: (p.regionais as string[]).filter((r) => r !== id) }).eq("id", p.id);
+  }
+  atualizar();
+  return ok("Regional excluída.");
+}
+
 export async function salvarRegional(_: EstadoAcao, d: FormData): Promise<EstadoAcao> {
   await exigirAdmin();
   const id = txt(d, "id");

@@ -3,8 +3,9 @@ import { criarSupabase } from "@/lib/supabase/server";
 import { Pagina } from "@/components/ui";
 import { BotaoEnviar, FormAcao } from "@/components/form-acao";
 import { regiaoDe, UFS } from "@/lib/formato";
-import { salvarRegional } from "../actions";
+import { excluirRegional, salvarRegional } from "../actions";
 import { GradeUFs } from "./grade-ufs";
+import { NovaRegional } from "./nova-regional";
 
 export const metadata: Metadata = { title: "Regionais" };
 
@@ -19,19 +20,24 @@ export default async function RegionaisPage() {
   return (
     <Pagina
       titulo="Regionais"
-      subtitulo="A regional da cotação sai do estado onde o veículo circula. Cada regional mostra só os estados da sua região: marque os que ela atende."
+      subtitulo="A regional da cotação sai do estado onde o veículo circula. Cada regional mostra só os estados da sua região: marque os que ela atende. Uma região pode ser dividida em mais de uma regional."
     >
       {semRegional.length > 0 && (
         <p className="mb-4 text-sm text-cinza">
           Estados sem regional (não cotam): <strong>{semRegional.map((u) => u.uf).join(", ")}</strong>
         </p>
       )}
+      <NovaRegional
+        regionais={lista.map((r) => ({ id: r.id, nome: r.nome, regiao: r.regiao }))}
+        ocupadas={donoDe()}
+      />
       <div className="space-y-4">
         {lista.map((r) => (
-          <div key={r.id} className="cartao p-5">
-            <FormAcao action={salvarRegional} className="space-y-3">
+          <div key={r.id} className="cartao flex flex-wrap items-center gap-x-4 gap-y-3 p-5">
+            {/* forms "contents": Salvar e Excluir lado a lado */}
+            <FormAcao action={salvarRegional} className="contents">
               <input type="hidden" name="id" value={r.id} />
-              <div className="flex flex-wrap items-end gap-3">
+              <div className="flex w-full flex-wrap items-end gap-3">
                 <div className="w-64">
                   <label className="rotulo">Nome</label>
                   <input name="nome" defaultValue={r.nome} className="campo" required />
@@ -40,8 +46,14 @@ export default async function RegionaisPage() {
                   Região <strong className="text-marinho">{regiaoDe(r.regiao)?.nome ?? r.regiao}</strong> · id: {r.id}
                 </p>
               </div>
-              <GradeUFs regiao={r.regiao} marcadas={r.ufs as string[]} ocupadas={donoDe(r.id)} />
+              <div className="w-full">
+                <GradeUFs regiao={r.regiao} marcadas={r.ufs as string[]} ocupadas={donoDe(r.id)} />
+              </div>
               <BotaoEnviar>Salvar</BotaoEnviar>
+            </FormAcao>
+            <FormAcao action={excluirRegional} confirmar={`Excluir a regional ${r.nome}?`} className="contents">
+              <input type="hidden" name="id" value={r.id} />
+              <BotaoEnviar className="botao-perigo" pendente="Excluindo…">Excluir</BotaoEnviar>
             </FormAcao>
           </div>
         ))}
