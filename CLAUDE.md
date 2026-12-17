@@ -18,7 +18,7 @@ Todo texto da interface em **português do Brasil**.
 - Commits com o Claude como coautor.
 
 ## O que já está pronto (tudo funcionando, build ok)
-- `src/lib/motor/` — motor puro (R1–R26) + 46 testes (`npm test`).
+- `src/lib/motor/` — motor puro (R1–R26) + 48 testes (`npm test`).
 - `src/lib/config-motor.ts` — carrega as tabelas do banco para o motor (só a lista de veículos necessária).
 - Login (`/login`), proxy de sessão (`src/proxy.ts`), `/sair` (encerra sessão de perfil inativo).
 - Início (resumo do dia), Funil (kanban com avanço rápido), Nova negociação (FIPE + manual),
@@ -26,7 +26,7 @@ Todo texto da interface em **português do Brasil**.
   Cotações (histórico com filtros), Proposta pública `/p/[token]`.
 - Configuração (admin): tabelas e faixas (com nova versão/reajuste), planos e composição por regional,
   serviços, adicionais (conflitos simétricos), regionais, bases, usuários (via RPC). Sem tela de conferência: os casos ficam no `npm test`.
-- Migrations 0001–0005 aplicadas no Supabase `cqzftfkqsrryzjztpnqi`.
+- Migrations 0001–0009 aplicadas no Supabase `cqzftfkqsrryzjztpnqi`.
 
 ## Decisões
 Veja o README (seção Decisões). Pontos-chave: centavos inteiros; servidor recalcula tudo; cotação imutável
@@ -36,4 +36,4 @@ Veja o README (seção Decisões). Pontos-chave: centavos inteiros; servidor rec
 ## Pendências para a entrega
 1. Deploy na Vercel (só as duas variáveis NEXT_PUBLIC_*).
 2. Testar o checklist do manual numa aba anônima e no celular.
-3. Manual de como cotar com prints das telas.
+3. Manual de como cotar com prints das telas (`docs/manual-como-cotar.pdf`).

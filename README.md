@@ -9,7 +9,7 @@ Claude como coautor).
 
 | | |
 |---|---|
-| **App publicado** | _link da Vercel_ |
+| **App publicado** | https://segure-tech-cotacoes-4265.vercel.app |
 | **Manual de como cotar** | [docs/manual-como-cotar.pdf](docs/manual-como-cotar.pdf) |
 | **Acessos de teste** | um admin e um vendedor, enviados na página de entrega do teste |
 

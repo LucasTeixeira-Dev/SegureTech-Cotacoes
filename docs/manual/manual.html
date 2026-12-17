@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Manual de como cotar · SegureTech Cotações</title>
+<style>
+@font-face { font-family: "Inter"; src: url("../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Jakarta"; src: url("../../node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; }
+@page { size: A4; margin: 16mm 16mm 18mm; }
+:root { --navy:#17375E; --azul:#2B7BBF; --ambar:#E8A83A; --off:#F5F7FA; --cinza:#5B6B80; --linha:#DCE3EC; }
+* { box-sizing: border-box; }
+body { font-family: "Inter", sans-serif; font-size: 10.5pt; line-height: 1.5; color: #1E2B3C; margin: 0; }
+h1, h2, h3 { font-family: "Jakarta", sans-serif; color: var(--navy); line-height: 1.2; }
+h2 { font-size: 17pt; margin: 0 0 3mm; }
+h2 .n { display:inline-block; width: 9mm; height: 9mm; border-radius: 50%; background: var(--ambar); color: var(--navy); font-size: 12pt; text-align: center; line-height: 9mm; margin-right: 3mm; vertical-align: 2px; }
+h3 { font-size: 12pt; margin: 5mm 0 1.5mm; }
+p { margin: 0 0 2.5mm; }
+ul { margin: 0 0 3mm; padding-left: 5mm; }
+li { margin-bottom: 1.2mm; }
+b { color: var(--navy); }
+code { font-family: ui-monospace, Menlo, monospace; font-size: 9pt; background: var(--off); border: 1px solid var(--linha); border-radius: 3px; padding: 0 1.2mm; }
+.secao { break-before: page; }
+figure { margin: 3mm 0 4mm; }
+figure img { max-width: 100%; max-height: 88mm; width: auto; margin: 0 auto; border: 1px solid var(--linha); border-radius: 2.5mm; display: block; }
+figure.alta img { max-height: 150mm; }
+.dupla figure img { max-height: 105mm; }
+figcaption { text-align: center; }
+figcaption { font-size: 8.5pt; color: var(--cinza); margin-top: 1.5mm; }
+.dupla { display: flex; gap: 5mm; align-items: flex-start; }
+.dupla figure { flex: 1; }
+.dica { background: #FDF5E6; border-left: 3px solid var(--ambar); padding: 2.5mm 4mm; border-radius: 0 2mm 2mm 0; margin: 3mm 0; font-size: 9.5pt; }
+.info { background: #EAF3FB; border-left: 3px solid var(--azul); padding: 2.5mm 4mm; border-radius: 0 2mm 2mm 0; margin: 3mm 0; font-size: 9.5pt; }
+table { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin: 2mm 0 4mm; }
+th { text-align: left; font-family: "Jakarta"; color: var(--navy); border-bottom: 2px solid var(--navy); padding: 1.5mm 2mm; }
+td { border-bottom: 1px solid var(--linha); padding: 1.5mm 2mm; vertical-align: top; }
+/* capa */
+.capa { height: 263mm; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(170deg, var(--navy) 0%, #1F5490 55%, var(--azul) 100%); color: white; border-radius: 4mm; padding: 18mm 16mm; position: relative; overflow: hidden; }
+.capa::after { content:""; position:absolute; left:-20%; right:-20%; bottom:-38%; height:70%; border-radius:50%; background: radial-gradient(closest-side, rgba(232,168,58,.55), rgba(232,168,58,0)); }
+.marca { display: flex; align-items: center; gap: 4mm; position: relative; z-index: 1; }
+.marca svg { width: 15mm; height: 15mm; }
+.marca .nome { font-family: "Jakarta"; font-weight: 800; font-size: 20pt; }
+.marca .nome span { color: var(--ambar); }
+.marca .sub { font-size: 8pt; letter-spacing: 2.5px; text-transform: uppercase; opacity: .8; }
+.capa h1 { color: white; font-size: 36pt; margin: 0 0 4mm; position: relative; z-index: 1; }
+.capa .lead { font-size: 13pt; opacity: .9; max-width: 140mm; position: relative; z-index: 1; }
+.capa .rodape { position: relative; z-index: 1; font-size: 10pt; }
+.capa .rodape b { color: var(--ambar); }
+.indice { columns: 2; column-gap: 10mm; margin-top: 4mm; padding: 0; list-style: none; }
+.indice li { margin-bottom: 1.5mm; }
+.indice li span { color: var(--ambar); font-weight: 700; margin-right: 2mm; }
+</style>
+</head>
+<body>
+
+<section class="capa">
+  <div class="marca">
+    <svg viewBox="0 0 48 48"><path d="M24 3 6 9.5v13.2C6 34.4 13.8 42.6 24 45c10.2-2.4 18-10.6 18-22.3V9.5L24 3Z" fill="#fff" opacity=".18"/><path d="M24 6.4 9.2 11.8v10.9c0 9.8 6.3 16.6 14.8 18.9 8.5-2.3 14.8-9.1 14.8-18.9V11.8L24 6.4Z" fill="#2b7bbf"/><circle cx="24" cy="20" r="6.2" fill="#e8a83a"/><path d="M21.2 41 23 27h2l1.8 14c-.9.3-1.8.5-2.8.6-1-.1-1.9-.3-2.8-.6Z" fill="#f5f7fa"/></svg>
+    <div><div class="nome">Segure<span>Tech</span></div><div class="sub">Proteção veicular</div></div>
+  </div>
+  <div>
+    <h1>Manual de<br>como cotar</h1>
+    <p class="lead">Do primeiro contato com o cliente à proposta no WhatsApp, em seis passos.</p>
+    <ol class="indice">
+      <li><span>1</span>Entrar e o Início</li>
+      <li><span>2</span>Nova negociação</li>
+      <li><span>3</span>Ler o cotador</li>
+      <li><span>4</span>Ajustar com o cliente</li>
+      <li><span>5</span>Gerar e enviar</li>
+      <li><span>6</span>A proposta</li>
+      <li><span>7</span>Fora da tabela e avisos</li>
+      <li><span>8</span>Acompanhar no funil</li>
+      <li><span>9</span>Para o administrador</li>
+    </ol>
+  </div>
+  <div class="rodape">
+    App: <b>https://segure-tech-cotacoes-4265.vercel.app</b><br>
+    Acessos de teste (um admin e um vendedor) enviados junto com a entrega.
+  </div>
+</section>
+
+<section class="secao">
+  <h2><span class="n">1</span>Entrar e o Início</h2>
+  <p>Entre com seu e-mail e senha. Quem vende vê <b>Início, Funil, Nova negociação e Cotações</b>; quem administra vê também a <b>Configuração</b>. Para sair, use <b>Sair da conta</b> no canto inferior do menu (no celular, <b>Sair</b> no topo).</p>
+  <figure><img src="../img/01-login.png"><figcaption>Tela de login.</figcaption></figure>
+  <p>O <b>Início</b> resume o seu dia: negociações abertas, cotações de hoje, propostas válidas e vendas no mês. Abaixo ficam as propostas que vencem em até 2 dias e as negociações movimentadas por último. Cada número é um atalho para a lista correspondente.</p>
+  <figure><img src="../img/02-inicio.png"><figcaption>Início do vendedor.</figcaption></figure>
+</section>
+
+<section class="secao">
+  <h2><span class="n">2</span>Nova negociação</h2>
+  <p>Clique em <b>+ Nova negociação</b> e preencha:</p>
+  <ul>
+    <li><b>Cliente:</b> nome completo e celular com WhatsApp (o e-mail é opcional).</li>
+    <li><b>Veículo:</b> escolha Carro, Moto ou Caminhão. A <b>busca FIPE</b> (marca → modelo → ano) preenche marca, modelo, ano, valor e código. Se preferir, ou se a busca falhar, digite tudo à mão.</li>
+    <li><b>Estado onde circula:</b> define a regional e a tabela de preço. Estados que a sua base não atende aparecem como <i>(fora da sua base)</i> e não podem ser escolhidos.</li>
+    <li><b>Placa:</b> uma placa só pode estar em uma negociação. Se já existir, o sistema avisa em qual.</li>
+  </ul>
+  <figure><img src="../img/03-nova-negociacao.png"><figcaption>Cadastro do cliente e do veículo (exemplo: o Creta do caso P01).</figcaption></figure>
+  <p>Clique em <b>Salvar e cotar →</b>. Se algum campo estiver errado, a mensagem aparece e o que você já digitou continua preenchido.</p>
+  <div class="dica">A busca FIPE traz o valor do <b>mês atual</b>. Se o cliente tiver outro valor de referência, corrija o campo Valor FIPE antes de salvar.</div>
+</section>
+
+<section class="secao">
+  <h2><span class="n">3</span>Ler o cotador</h2>
+  <p>O cotador mostra <b>todos os planos disponíveis lado a lado</b>, já com o preço da tabela vigente para aquele veículo e estado.</p>
+  <figure class="alta"><img src="../img/04-cotador.png"><figcaption>Cotador do caso P01: Essencial R$ 275,05 e Principal R$ 329,05.</figcaption></figure>
+  <ul>
+    <li><b>No topo:</b> a tabela usada, a categoria do veículo e a sua base.</li>
+    <li><b>Em cada plano:</b> mensalidade, os principais serviços (clique em <i>Ver todos</i> para a lista completa), os adicionais e a adesão.</li>
+    <li><b>Na barra de baixo:</b> participação em evento (o que o associado paga se acontecer uma batida ou roubo), adesão (paga uma vez) e a validade da proposta.</li>
+  </ul>
+  <div class="info"><b>Em três palavras:</b> <b>mensalidade</b> é o valor do mês; <b>adesão</b> é paga uma vez, na entrada; <b>participação</b> só é paga se houver um evento.</div>
+</section>
+
+<section class="secao">
+  <h2><span class="n">4</span>Ajustar com o cliente</h2>
+  <p>Tudo recalcula na hora, sempre pelo servidor:</p>
+  <ul>
+    <li><b>Escolher este plano</b> marca o plano que o cliente prefere. Ele ganha o selo <i>Escolhido</i> e aparece em destaque na proposta.</li>
+    <li><b>Cupom</b> (5%, 10% ou 15%) vale para todos os planos e desconta só a mensalidade.</li>
+    <li><b>Adicionais</b> somam na mensalidade do plano onde foram marcados.</li>
+    <li>O preço riscado mostra quanto seria sem o cupom, e a linha abaixo explica a conta.</li>
+  </ul>
+  <figure><img src="../img/05-ajustes.png"><figcaption>Principal escolhido, com Vidros 75% e cupom de 10%: (329,05 + 60,00) − 10% = R$ 350,15.</figcaption></figure>
+  <p><b>Adesão combinada:</b> se você negociou outra adesão, digite o valor no plano. A proposta mostra o valor combinado.</p>
+  <figure><img src="../img/10-adesao.png"><figcaption>Moto em Pernambuco com adesão combinada em R$ 199,00 (tabela R$ 249,99).</figcaption></figure>
+</section>
+
+<section class="secao">
+  <h2><span class="n">5</span>Gerar e enviar</h2>
+  <p>Clique em <b>Gerar cotação</b>. A cotação ganha um número (<code>000001</code>) e vira um <b>retrato</b>: os valores não mudam mais, nem se a tabela for reajustada depois. A negociação passa sozinha para a etapa <i>Cotação</i>.</p>
+  <figure><img src="../img/06-cotacao-gerada.png"><figcaption>Cotação gerada, pronta para enviar.</figcaption></figure>
+  <ul>
+    <li><b>Enviar no WhatsApp</b> abre a conversa com o cliente e a mensagem já escrita, com o link da proposta.</li>
+    <li><b>Ver proposta</b> abre a página que o cliente vai ver.</li>
+    <li><b>Copiar link</b> copia o endereço da proposta para mandar por outro canal.</li>
+    <li><b>Nova cotação</b> refaz a conta (por exemplo, com outro cupom). As anteriores continuam no histórico.</li>
+  </ul>
+</section>
+
+<section class="secao">
+  <h2><span class="n">6</span>A proposta</h2>
+  <p>A proposta abre <b>sem login</b>, em qualquer aparelho. Mostra cliente, veículo, valor FIPE, estado, adesão, participação, os planos com mensalidade e serviços (o escolhido em destaque), os adicionais incluídos, a validade e o contato do vendedor com um botão de WhatsApp. O botão <b>Salvar em PDF</b> gera um arquivo para imprimir ou anexar.</p>
+  <figure><img src="../img/07-proposta.png"><figcaption>Proposta nº 000001 no computador.</figcaption></figure>
+  <div class="dupla">
+    <figure><img src="../img/08-proposta-celular-1.png"><figcaption>No celular: topo.</figcaption></figure>
+    <figure><img src="../img/09-proposta-celular-2.png"><figcaption>No celular: plano escolhido e contato.</figcaption></figure>
+  </div>
+</section>
+
+<section class="secao">
+  <h2><span class="n">7</span>Fora da tabela e avisos</h2>
+  <p>Quando o veículo não tem preço (acima do teto, modelo sem cobertura, ano não coberto ou sem faixa), o cotador explica o motivo. Mesmo assim dá para clicar em <b>Registrar fora da tabela</b>: a cotação fica gravada, sem planos e com o motivo, para o time saber por que não houve proposta.</p>
+  <figure><img src="../img/12-fora-da-tabela.png" style="max-height:70mm"><figcaption>BMW X2 de R$ 167.368,00: acima do teto de R$ 150.000,00 para importados.</figcaption></figure>
+  <p>Todo aviso traz um <b>código</b>, para o vendedor e o suporte falarem a mesma língua:</p>
+  <table>
+    <tr><th>Código</th><th>O que significa</th><th>O que fazer</th></tr>
+    <tr><td><code>acima_do_teto</code></td><td>FIPE maior que o teto da categoria</td><td>Registrar fora da tabela</td></tr>
+    <tr><td><code>nao_coberto</code> / <code>ano_nao_coberto</code></td><td>Modelo ou ano fora da lista de veículos</td><td>Conferir o modelo; se correto, registrar fora</td></tr>
+    <tr><td><code>sem_faixa</code></td><td>Nenhuma faixa de preço para esse valor</td><td>Registrar fora e avisar o administrador</td></tr>
+    <tr><td><code>regional_fora_da_base</code></td><td>Sua base não atende o estado</td><td>Conferir o estado do veículo</td></tr>
+    <tr><td><code>adicionais_conflitantes</code></td><td>Dois adicionais que não podem ir juntos</td><td>Desmarcar um deles (o botão Gerar fica bloqueado até lá)</td></tr>
+    <tr><td><code>sem_tabela_vigente</code></td><td>A regional não tem tabela na data</td><td>Avisar o administrador</td></tr>
+  </table>
+</section>
+
+<section class="secao">
+  <h2><span class="n">8</span>Acompanhar no funil</h2>
+  <p>O <b>Funil</b> mostra suas negociações por etapa: <i>Novo lead → Cotação → Em negociação → Venda</i> ou <i>Perdida</i>. Cada cartão tem atalhos para cotar e para avançar de etapa. A busca encontra por cliente, modelo, placa ou celular.</p>
+  <figure><img src="../img/13-funil.png"><figcaption>Três negociações de exemplo em etapas diferentes.</figcaption></figure>
+  <p>Na página da negociação, use <b>Etapa do funil → Mover</b> (ao marcar <i>Perdida</i>, informe o motivo) e anote contatos e objeções no <b>Histórico</b>. Tudo fica registrado com data e autor.</p>
+  <figure><img src="../img/11-historico.png"><figcaption>Histórico com anotação, cotação e mudança de etapa.</figcaption></figure>
+</section>
+
+<section class="secao">
+  <h3 style="margin-top:0">Cotações</h3>
+  <p>A tela <b>Cotações</b> lista todas as suas cotações, com filtros <i>Válidas, Vencidas e Fora da tabela</i> e busca por número ou cliente. A estrela marca o plano escolhido, e <b>Proposta ↗</b> abre o link público.</p>
+  <figure><img src="../img/14-cotacoes.png"><figcaption>Histórico de cotações.</figcaption></figure>
+
+</section>
+
+<section class="secao">
+  <h2><span class="n">9</span>Para o administrador</h2>
+  <p>A <b>Configuração</b> só aparece para o administrador (o banco também bloqueia qualquer alteração vinda de um vendedor). Nela ficam:</p>
+  <ul>
+    <li><b>Tabelas de preços:</b> vigência, adesão padrão e cada faixa (FIPE de/até, participação, rastreador e mensalidade por plano). <i>Nova versão da tabela</i> faz o reajuste: copia as faixas para uma nova vigência e encerra a anterior.</li>
+    <li><b>Planos:</b> o que cada plano inclui em cada regional e os adicionais que oferece.</li>
+    <li><b>Serviços e Adicionais:</b> nomes e preços. Não é possível excluir o que está em uso em algum plano.</li>
+    <li><b>Regionais e Bases:</b> os estados de cada regional e as regionais que cada base atende.</li>
+    <li><b>Usuários:</b> criar vendedores, definir base, redefinir senha e desativar o acesso.</li>
+  </ul>
+  <figure><img src="../img/15-config-tabela.png"><figcaption>Edição da tabela do Sudeste. Cotações já geradas não mudam.</figcaption></figure>
+</section>
+
+</body>
+</html>
