@@ -1,0 +1,85 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/plus-jakarta-sans";
+
+/* SegureTech — identidade visual
+   marinho: confiança · azul: ação · âmbar: destaque/amanhecer · névoa: fundo */
+@theme {
+  --color-marinho: #17375e;
+  --color-marinho-escuro: #0f2742;
+  --color-azul: #2b7bbf;
+  --color-azul-claro: #e3effa;
+  --color-ambar: #e8a83a;
+  --color-ambar-claro: #fdf3e1;
+  --color-nevoa: #f5f7fa;
+  --color-tinta: #1c2a3a;
+  --color-cinza: #64748b;
+  --color-linha: #e2e8f0;
+  --color-sucesso: #1f8a5b;
+  --color-perigo: #c2410c;
+
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans Variable", "Inter Variable", ui-sans-serif, sans-serif;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-nevoa);
+  color: var(--color-tinta);
+  font-family: var(--font-sans);
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+/* componentes reutilizáveis (Tailwind 4: @utility pode ser usado com @apply) */
+@utility campo {
+  @apply w-full rounded-lg border border-linha bg-white px-3 py-2 text-sm text-tinta outline-none transition placeholder:text-cinza/70 focus:border-azul focus:ring-2 focus:ring-azul/20 disabled:bg-nevoa disabled:text-cinza;
+}
+@utility rotulo {
+  @apply mb-1 block text-xs font-semibold uppercase tracking-wide text-cinza;
+}
+@utility cartao {
+  @apply rounded-2xl border border-linha bg-white shadow-[0_1px_2px_rgba(15,39,66,0.04)];
+}
+@utility botao {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-60;
+}
+@utility botao-primario {
+  @apply botao bg-azul text-white hover:bg-marinho;
+}
+@utility botao-destaque {
+  @apply botao bg-ambar text-marinho-escuro hover:brightness-95;
+}
+@utility botao-secundario {
+  @apply botao border border-linha bg-white text-marinho hover:border-azul hover:text-azul;
+}
+@utility botao-perigo {
+  @apply botao border border-perigo/30 bg-white text-perigo hover:bg-perigo hover:text-white;
+}
+@utility tabela {
+  @apply w-full text-sm;
+  & th {
+    @apply border-b border-linha px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-cinza;
+  }
+  & td {
+    @apply border-b border-linha/70 px-3 py-2 align-top;
+  }
+}
+
+@media print {
+  .nao-imprimir {
+    display: none !important;
+  }
+  body {
+    background: white;
+  }
+}
