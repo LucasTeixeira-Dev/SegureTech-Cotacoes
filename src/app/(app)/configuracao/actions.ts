@@ -84,11 +84,9 @@ export async function criarRegional(_: EstadoAcao, d: FormData): Promise<EstadoA
 }
 
 /** " SC saiu de Sul." — estados marcados que hoje estão em outra regional (e vão sair de lá). */
-async function estadosQueMudam(sb: Awaited<ReturnType<typeof criarSupabase>>, ufs: string[], exceto?: string) {
+async function estadosQueMudam(sb: Awaited<ReturnType<typeof criarSupabase>>, ufs: string[]) {
   if (!ufs.length) return "";
-  let q = sb.from("regionais").select("id, nome, ufs").overlaps("ufs", ufs);
-  if (exceto) q = q.neq("id", exceto);
-  const { data } = await q;
+  const { data } = await sb.from("regionais").select("id, nome, ufs").overlaps("ufs", ufs);
   const partes = (data ?? []).map((r) => `${(r.ufs as string[]).filter((u) => ufs.includes(u)).join(", ")} saiu de ${r.nome}`);
   return partes.length ? ` ${partes.join("; ")}.` : "";
 }
@@ -124,22 +122,14 @@ export async function salvarRegional(_: EstadoAcao, d: FormData): Promise<Estado
   const fora = ufs.filter((u) => !(regiao.ufs as readonly string[]).includes(u));
   if (fora.length) return erro(`${fora.join(", ")} não é(são) da região ${regiao.nome}.`);
 
-  // R1: cada estado pertence a uma regional só — o estado marcado que está em outra regional sai de lá
-  const movidos = await estadosQueMudam(sb, ufs, id);
-  const { data: outras } = await sb.from("regionais").select("id, ufs").neq("id", id).overlaps("ufs", ufs.length ? ufs : ["--"]);
-  for (const o of outras ?? []) {
-    const { error: e1 } = await sb
-      .from("regionais")
-      .update({ ufs: (o.ufs as string[]).filter((u) => !ufs.includes(u)) })
-      .eq("id", o.id);
-    if (e1) return erro(traduzir(e1));
-  }
-
-  const { error } = await sb.from("regionais").update({ nome, ufs }).eq("id", id);
+  // R1: cada estado pertence a uma regional só — o estado marcado que está em outra regional sai de lá.
+  // Mover e gravar acontecem numa transação só (função `admin_salvar_regional`, migration 0013).
+  const { data: movidos, error } = await sb.rpc("admin_salvar_regional", { p_id: id, p_nome: nome, p_ufs: ufs });
   if (error) return erro(traduzir(error));
   atualizar();
   return ok(
-    (ufs.length ? "Regional salva." : "Regional salva sem estados: veículos dessa região não cotam até você marcar algum.") + movidos,
+    (ufs.length ? "Regional salva." : "Regional salva sem estados: veículos dessa região não cotam até você marcar algum.") +
+      (movidos ? ` ${movidos}.` : ""),
   );
 }
 

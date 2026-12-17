@@ -28,7 +28,7 @@ npm install
 cp .env.example .env.local   # preencha as variáveis (veja abaixo)
 ```
 
-1. **Banco:** rode os arquivos de `supabase/migrations/` em ordem (0001 a 0012) no SQL Editor do
+1. **Banco:** rode os arquivos de `supabase/migrations/` em ordem (0001 a 0013) no SQL Editor do
    Supabase, ou com `supabase db push`.
 2. **Dados:** `npm run seed` carrega o `data/dados.json` (regionais, bases, serviços, adicionais, planos,
    tabelas, faixas e listas de veículos) e cria os usuários de teste. Pode rodar de novo sem duplicar nada;

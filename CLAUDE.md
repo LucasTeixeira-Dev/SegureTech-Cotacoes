@@ -26,7 +26,7 @@ Todo texto da interface em **português do Brasil**.
   Cotações (histórico com filtros), Proposta pública `/p/[token]`.
 - Configuração (admin): tabelas e faixas (com nova versão/reajuste), planos e composição por regional,
   serviços, adicionais (conflitos simétricos), regionais, bases, usuários (via RPC). Sem tela de conferência: os casos ficam no `npm test`.
-- Migrations 0001–0012 aplicadas no Supabase `cqzftfkqsrryzjztpnqi`.
+- Migrations 0001–0013 aplicadas no Supabase `cqzftfkqsrryzjztpnqi`.
 
 ## Decisões
 Veja o README (seção Decisões). Pontos-chave: centavos inteiros; servidor recalcula tudo; cotação imutável
